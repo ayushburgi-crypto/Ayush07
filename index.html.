@@ -1,0 +1,260 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --bg-color: #FDFBF7; /* Soft pastel cream */
+            --card-bg: #FFFFFF;
+            --text-main: #2D3036;
+            --text-muted: #7A7D84;
+            --btn-bg: #2D3036; /* Elegant dark button for contrast */
+            --btn-hover: #454952;
+            --shadow-subtle: 0 15px 35px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 25px 50px rgba(0, 0, 0, 0.08);
+            --radius-lg: 24px;
+            --radius-md: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        header h1 {
+            font-size: 2.75rem;
+            font-weight: 600;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            padding-bottom: 100px;
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-subtle);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-image-wrapper {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background-color: #F0EDEB; /* Fallback placeholder color */
+        }
+
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover .card-image-wrapper img {
+            transform: scale(1.05); /* Soft zoom effect on hover */
+        }
+
+        .card-content {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            flex-grow: 1; /* Pushes the button to the bottom */
+            font-weight: 300;
+        }
+
+        /* Button Styles */
+        .amazon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--btn-bg);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .amazon-btn:hover {
+            background-color: var(--btn-hover);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .amazon-btn svg {
+            margin-right: 8px;
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            header {
+                padding: 50px 0 40px;
+            }
+            header h1 {
+                font-size: 2.25rem;
+            }
+            .card-content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>My Website</h1>
+        </header>
+
+        <main class="product-grid">
+            
+            <!-- Product Card 1 -->
+            <article class="card">
+                <div class="card-image-wrapper">
+                    <!-- Unsplash high-quality aesthetic placeholder -->
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80" alt="Minimalist Ceramic Vase">
+                </div>
+                <div class="card-content">
+                    <h2 class="product-title">Minimalist Ceramic Vase</h2>
+                    <p class="product-description">Elevate your living space with this beautifully handcrafted ceramic vase. Its soft matte finish and elegant curves make it the perfect centerpiece for any modern home.</p>
+                    <a href="https://www.amazon.com" target="_blank" rel="noopener noreferrer" class="amazon-btn">
+                        <!-- Simple Shopping Bag SVG -->
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 6h-3.5a5.5 5.5 0 0 0-11 0H1v15.5A2.5 2.5 0 0 0 3.5 24h13a2.5 2.5 0 0 0 2.5-2.5V6zm-8.5-3.5c1.77 0 3.23 1.3 3.46 3h-6.92c.23-1.7 1.69-3 3.46-3zM17 22H3.5a.5.5 0 0 1-.5-.5V8h14v13.5a.5.5 0 0 1-.5.5z"/>
+                        </svg>
+                        Buy on Amazon
+                    </a>
+                </div>
+            </article>
+
+            <!-- Product Card 2 -->
+            <article class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=600&q=80" alt="Botanical Soy Candle">
+                </div>
+                <div class="card-content">
+                    <h2 class="product-title">Botanical Soy Candle</h2>
+                    <p class="product-description">Experience tranquility with our hand-poured soy wax candle. Infused with natural essential oils to bring a warm, calming aura to your evening wind-down routine.</p>
+                    <a href="https://www.amazon.com" target="_blank" rel="noopener noreferrer" class="amazon-btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 6h-3.5a5.5 5.5 0 0 0-11 0H1v15.5A2.5 2.5 0 0 0 3.5 24h13a2.5 2.5 0 0 0 2.5-2.5V6zm-8.5-3.5c1.77 0 3.23 1.3 3.46 3h-6.92c.23-1.7 1.69-3 3.46-3zM17 22H3.5a.5.5 0 0 1-.5-.5V8h14v13.5a.5.5 0 0 1-.5.5z"/>
+                        </svg>
+                        Buy on Amazon
+                    </a>
+                </div>
+            </article>
+
+            <!-- Product Card 3 -->
+            <article class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1596433809252-258757041a79?auto=format&fit=crop&w=600&q=80" alt="Artisan Coffee Mug">
+                </div>
+                <div class="card-content">
+                    <h2 class="product-title">Artisan Coffee Mug</h2>
+                    <p class="product-description">Start your mornings right. This speckled artisan mug is designed with an ergonomic handle and a thick base to keep your favorite brew warmer for longer.</p>
+                    <a href="https://www.amazon.com" target="_blank" rel="noopener noreferrer" class="amazon-btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 6h-3.5a5.5 5.5 0 0 0-11 0H1v15.5A2.5 2.5 0 0 0 3.5 24h13a2.5 2.5 0 0 0 2.5-2.5V6zm-8.5-3.5c1.77 0 3.23 1.3 3.46 3h-6.92c.23-1.7 1.69-3 3.46-3zM17 22H3.5a.5.5 0 0 1-.5-.5V8h14v13.5a.5.5 0 0 1-.5.5z"/>
+                        </svg>
+                        Buy on Amazon
+                    </a>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+</body>
+</html><!-- --- AESTHETIC FOOTER SECTION --- -->
+<footer style="background-color: #f4f0eb; text-align: center; padding: 30px 20px; margin-top: 40px; border-top: 1px solid #e2dad0; font-family: 'Poppins', sans-serif; color: #4a4a4a;">
+    
+        <!-- Legal Amazon Disclaimer -->
+            <p style="font-size: 12px; font-style: italic; max-width: 400px; margin: 0 auto 20px auto; color: #8a8a8a; line-height: 1.5;">
+                    As an Amazon Associate, I earn from qualifying purchases.
+                        </p>
+                            
+                                <hr style="border: 0; border-top: 1px solid #dcd3c9; width: 50%; margin: 20px auto;">
+
+                                    <!-- Contact Info -->
+                                        <h4 style="margin-bottom: 5px; font-weight: 600; font-size: 16px;">Contact Us</h4>
+                                            <p style="margin: 0 0 15px 0; font-size: 14px; letter-spacing: 0.5px;">📞 +91 1234567890</p>
+
+                                                <!-- Social Media Links -->
+                                                    <div style="margin-top: 15px;">
+                                                            <a href="https://instagram.com/YOUR_INSTAGRAM_HANDLE" target="_blank" style="text-decoration: none; color: #2d2d2d; font-weight: 500; font-size: 14px; display: inline-flex; align-items: center; background: #ffffff; padding: 8px 16px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                                                                        📸 @ zayth.ayush
+                                                                                </a>
+                                                                                    </div>
+
+                                                                                        <!-- Copyright -->
+                                                                                            <p style="font-size: 11px; color: #a1a1a1; margin-top: 25px;">&copy; 2026 My Website. All rights reserved.</p>
+                                                                                            </footer>
+
+```
